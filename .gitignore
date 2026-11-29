@@ -1,0 +1,11 @@
+node_modules/
+_build/
+deps/
+tmp/
+.env
+*.db
+*.db-journal
+engines/sqlite/*.db
+engines/status/
+coverage/
+erl_crash.dump

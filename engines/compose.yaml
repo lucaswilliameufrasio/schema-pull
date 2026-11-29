@@ -1,0 +1,120 @@
+# Local-only databases for the schema-pull examples.
+# User and password are "schema". They exist only so the generators can connect
+# on 127.0.0.1. Do not reuse them anywhere else.
+
+name: schema-pull
+
+services:
+  pg-new:
+    image: postgres:19
+    container_name: schema-pull-pg-new
+    environment:
+      POSTGRES_USER: schema
+      POSTGRES_PASSWORD: schema
+      POSTGRES_DB: schema
+    ports:
+      - "127.0.0.1:55419:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U schema -d schema"]
+      interval: 2s
+      timeout: 5s
+      retries: 40
+      start_period: 5s
+
+  pg-old:
+    image: postgres:15
+    container_name: schema-pull-pg-old
+    environment:
+      POSTGRES_USER: schema
+      POSTGRES_PASSWORD: schema
+      POSTGRES_DB: schema
+    ports:
+      - "127.0.0.1:55415:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U schema -d schema"]
+      interval: 2s
+      timeout: 5s
+      retries: 40
+      start_period: 5s
+
+  mysql-new:
+    image: mysql:9.5
+    container_name: schema-pull-mysql-new
+    environment:
+      MYSQL_ROOT_PASSWORD: schema
+      MYSQL_DATABASE: schema
+      MYSQL_USER: schema
+      MYSQL_PASSWORD: schema
+    ports:
+      - "127.0.0.1:53395:3306"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pschema"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 25s
+
+  mysql-old:
+    image: mysql:5.7
+    container_name: schema-pull-mysql-old
+    environment:
+      MYSQL_ROOT_PASSWORD: schema
+      MYSQL_DATABASE: schema
+      MYSQL_USER: schema
+      MYSQL_PASSWORD: schema
+    ports:
+      - "127.0.0.1:53357:3306"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=mysql_native_password
+      - --explicit_defaults_for_timestamp=1
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pschema"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 30s
+
+  maria-new:
+    image: mariadb:13.1
+    container_name: schema-pull-maria-new
+    environment:
+      MARIADB_ROOT_PASSWORD: schema
+      MARIADB_DATABASE: schema
+      MARIADB_USER: schema
+      MARIADB_PASSWORD: schema
+    ports:
+      - "127.0.0.1:53331:3306"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 25s
+
+  maria-old:
+    image: mariadb:10.11
+    container_name: schema-pull-maria-old
+    environment:
+      MARIADB_ROOT_PASSWORD: schema
+      MARIADB_DATABASE: schema
+      MARIADB_USER: schema
+      MARIADB_PASSWORD: schema
+    ports:
+      - "127.0.0.1:53311:3306"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 25s
