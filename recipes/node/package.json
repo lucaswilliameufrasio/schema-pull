@@ -1,0 +1,21 @@
+{
+  "name": "schema-pull-node",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "better-sqlite3": "12.11.1",
+    "drizzle-kit": "0.31.11",
+    "drizzle-orm": "0.45.4",
+    "kysely": "0.29.9",
+    "kysely-codegen": "0.20.0",
+    "mysql2": "3.24.6",
+    "pg": "8.23.1",
+    "typescript": "5.9.3"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true,
+    "esbuild@0.18.20": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true
+  }
+}

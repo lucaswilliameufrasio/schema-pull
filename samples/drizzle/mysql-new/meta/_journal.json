@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1795911110971,
+      "tag": "0000_secret_cargill",
+      "breakpoints": true
+    }
+  ]
+}
